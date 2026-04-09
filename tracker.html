@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Love Running training tracker — log and compare your strength and cardio sessions">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/tracker.css">
+    <title>Training Tracker | Love Running</title>
+</head>
+
+<body>
+    <header>
+        <a href="index.html">
+            <h1 id="logo">Love Running</h1>
+        </a>
+        <nav>
+            <ul id="menu">
+                <li>
+                    <a href="tracker.html" class="active">Tracker</a>
+                </li>
+                <li>
+                    <a href="signup.html">Sign Up</a>
+                </li>
+                <li>
+                    <a href="gallery.html">Gallery</a>
+                </li>
+                <li>
+                    <a href="index.html">Home</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div id="tracker-app">
+            <h2 id="tracker-title">Training Tracker</h2>
+
+            <!-- Tab navigation -->
+            <div id="tracker-tabs" role="tablist">
+                <button class="tab-btn active" data-tab="log" role="tab" aria-selected="true">Log Session</button>
+                <button class="tab-btn" data-tab="history" role="tab" aria-selected="false">History</button>
+                <button class="tab-btn" data-tab="compare" role="tab" aria-selected="false">Compare</button>
+            </div>
+
+            <!-- ── Log tab ─────────────────────────────────────────────────── -->
+            <div id="tab-log" class="tab-panel">
+
+                <div id="session-type-toggle" role="group" aria-label="Session type">
+                    <button class="type-btn active" data-type="cardio">Cardio</button>
+                    <button class="type-btn" data-type="strength">Strength</button>
+                </div>
+
+                <form id="session-form" novalidate>
+
+                    <label for="session-name">Session Name</label>
+                    <input id="session-name" type="text" name="name"
+                        placeholder="e.g. Morning Run, Leg Day" required>
+
+                    <label for="session-date">Date</label>
+                    <input id="session-date" type="date" name="date" required>
+
+                    <!-- Cardio fields -->
+                    <div id="cardio-fields">
+                        <label for="cardio-type">Activity</label>
+                        <select id="cardio-type" name="cardioType">
+                            <option value="run">Run</option>
+                            <option value="cycle">Cycle</option>
+                            <option value="swim">Swim</option>
+                            <option value="row">Row</option>
+                            <option value="other">Other</option>
+                        </select>
+
+                        <label for="duration">Duration (minutes)</label>
+                        <input id="duration" type="number" name="duration" min="1" step="1"
+                            placeholder="e.g. 45">
+
+                        <label for="distance">Distance (km)</label>
+                        <input id="distance" type="number" name="distance" min="0" step="0.1"
+                            placeholder="e.g. 5.2">
+
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" name="notes"
+                            placeholder="How did it feel? Route, conditions, etc."></textarea>
+                    </div>
+
+                    <!-- Strength fields -->
+                    <div id="strength-fields" hidden>
+                        <div id="exercises-list"></div>
+                        <button type="button" id="add-exercise">+ Add Exercise</button>
+                    </div>
+
+                    <button type="submit" class="save-btn">Save Session</button>
+
+                </form>
+            </div>
+
+            <!-- ── History tab ────────────────────────────────────────────── -->
+            <div id="tab-history" class="tab-panel" hidden>
+                <div id="history-list"></div>
+            </div>
+
+            <!-- ── Compare tab ────────────────────────────────────────────── -->
+            <div id="tab-compare" class="tab-panel" hidden>
+                <div id="compare-selectors">
+                    <select id="compare-a" aria-label="First session"></select>
+                    <select id="compare-b" aria-label="Second session"></select>
+                    <button id="compare-btn">Compare</button>
+                </div>
+                <div id="compare-result"></div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Toast notification -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <footer>
+        <ul class="social-networks">
+            <li><a href="http://www.facebook.com" target="_blank" rel="noopener"
+                    aria-label="visit our facebook page (opens in tab)"><i class="fa-brands fa-facebook"></i></a></li>
+            <li><a href="http://www.instagram.com" target="_blank" rel="noopener"
+                    aria-label="visit our Instagram page (opens in tab)"><i class="fa-brands fa-instagram"></i></a></li>
+            <li><a href="http://www.twitter.com" target="_blank" rel="noopener"
+                    aria-label="visit our twitter page (opens in tab)"><i class="fa-brands fa-x-twitter"></i></a></li>
+            <li><a href="http://www.youtube.com" target="_blank" rel="noopener"
+                    aria-label="visit our youtube page (opens in tab)"><i class="fa-brands fa-youtube"></i></a></li>
+        </ul>
+    </footer>
+
+    <script src="https://kit.fontawesome.com/de99fd41b1.js" crossorigin="anonymous"></script>
+    <script src="assets/js/tracker.js"></script>
+</body>
+
+</html>
