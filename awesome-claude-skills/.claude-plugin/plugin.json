@@ -1,0 +1,9 @@
+{
+  "name": "awesome-claude-skills",
+  "description": "A collection of web development skills for the Love Running project",
+  "version": "1.0.0",
+  "author": {
+    "name": "Wigee23"
+  },
+  "keywords": ["web", "html", "css", "accessibility", "validation"]
+}
